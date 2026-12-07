@@ -38,20 +38,21 @@ Diagram layout* switches to dagre.
 | ![The architecture diagram laid out by dagre, 1956 px wide](https://raw.githubusercontent.com/pidongqianqian/dsh-mermaid-plus/main/docs/layout-dagre.png) | ![The same architecture diagram laid out by ELK, 1249 px wide](https://raw.githubusercontent.com/pidongqianqian/dsh-mermaid-plus/main/docs/layout-elk.png) |
 | 1956 × 1624 px | **1249 × 1833 px** (−36% width) |
 
-Measured on the corpus in [`test/bench/`](test/bench/): ELK costs 5–20 ms per diagram
-(and is faster on the 150-node case) while cutting the width of wide diagrams by
-31–79%. See [`test/bench/results.md`](test/bench/results.md).
+Measured on the corpus in [`test/bench/`](test/bench/): ELK costs 0–17 ms per diagram
+(and is faster on the 150-node case) while cutting the width of wide diagrams by up
+to 79%. See [`test/bench/results.md`](test/bench/results.md).
 
 ## What it does
 
 A fenced ` ```mermaid ` block in the conversation (or in a Markdown file preview) becomes a card:
 
 - **Compact layout by default** — diagrams are layered with ELK, Mermaid's compact
-  engine. On the benchmark corpus it cuts the width of wide diagrams by 31–79% at a
-  cost of a few milliseconds per diagram; *Settings → General → Diagram layout*
+  engine. On the benchmark corpus it cuts the width of wide diagrams by up to 79%
+  (35–50% on a typical wide graph) at a cost of 0–17 ms per diagram; *Settings →
+  General → Diagram layout*
   switches to the standard dagre layout, and switching re-draws the diagrams already
   on screen.
-- **When visible** — a diagram renders the first time its card scrolls into view. The 5.4 MB Mermaid runtime loads then, not at page load, so a transcript nobody scrolls costs nothing.
+- **When visible** — a diagram renders the first time its card scrolls into view. The 5.7 MB Mermaid runtime loads then, not at page load, so a transcript nobody scrolls costs nothing.
 - **On demand** — the source stays visible and a `Diagram` button waits in the card header; nothing is downloaded or laid out until you press it.
 - **Always (default)** — renders as soon as the block appears (the classic behaviour).
 
@@ -97,7 +98,7 @@ dsh plugin --profile <profile> add dsh-mermaid-plus
 
 Or install it from a catalog in **Settings → Plugins → Marketplace** (see the [DSH 1024Store](https://github.com/imsai-sh/awesome-deepseek-harness-plugins) listing). Restart the app or reload the page afterwards.
 
-The Mermaid runtime is **bundled** with the package (`vendor/mermaid.esm.min.mjs`, Mermaid 12.2.0) and served from the plugin's own Host route, so rendering works offline and no CDN is contacted. The fullscreen viewer and card never send diagram source anywhere.
+The Mermaid runtime is **bundled** with the package (`vendor/mermaid.esm.min.mjs`, Mermaid 12.4.1) and served from the plugin's own Host route, so rendering works offline and no CDN is contacted. The fullscreen viewer and card never send diagram source anywhere.
 
 ## Settings
 
@@ -130,7 +131,7 @@ It records lifecycle events only — `start`, `apply-ok`, `apply-throw`, `adopte
 The plugin has no build step for its own code: `index.js` and `client.js` run as they are. Only `vendor/mermaid.esm.min.mjs` is generated, and only when the bundled Mermaid version changes.
 
 ```sh
-npm install                 # mermaid 12.2.0, esbuild, jsdom
+npm install                 # mermaid 12.4.1, esbuild, jsdom
 node build.mjs              # rebuild vendor/mermaid.esm.min.mjs
 node test/run.mjs           # host route, real cordis mount, jsdom browser-half behaviour
 node test/serve-e2e.mjs     # then open http://127.0.0.1:8732/ for 35 real-browser cases
@@ -179,9 +180,9 @@ see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) and `vendor/*.LICENSE`.
 
 **配置在 设置 → 通用**。有本插件自己的两行：「Mermaid 图表」决定什么时候渲染（手动 · 滚动可见 · 立即），「图表布局」决定布局引擎（紧凑 ELK · 标准 dagre）。默认是「立即 + 紧凑」。
 
-**默认「立即」**：发现图表后自动加载 Mermaid（约 5.4 MB），源码稳定后自动渲染。也可选择「滚动可见」（卡片进入视口才渲染）或「手动」（点击「图形」才渲染）。已保存的模式选择会继续保留。
+**默认「立即」**：发现图表后自动加载 Mermaid（约 5.7 MB），源码稳定后自动渲染。也可选择「滚动可见」（卡片进入视口才渲染）或「手动」（点击「图形」才渲染）。已保存的模式选择会继续保留。
 
-**默认使用 ELK 紧凑布局**。同一张架构图，标准布局（dagre）宽 1956 px，ELK 宽 1249 px（−36%）；在基准里宽图普遍收窄 31–79%，代价是每张图多 5–20 ms。设置里可以切回标准布局，切换会立刻重绘已经显示的图——数据见 `test/bench/results.md`。
+**默认使用 ELK 紧凑布局**。同一张架构图，标准布局（dagre）宽 1956 px，ELK 宽 1249 px（−36%）；在基准里宽图最多收窄 79%（常见宽图约 35–50%），代价是每张图多 0–17 ms。设置里可以切回标准布局，切换会立刻重绘已经显示的图——数据见 `test/bench/results.md`。
 
 渲染后的图表可以**全屏放大**：滚轮缩放、拖动平移、双击适应窗口、`Esc` 关闭；全屏只克隆已有 SVG，不会重新渲染。
 
@@ -204,7 +205,7 @@ see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) and `vendor/*.LICENSE`.
 | **Mermaid 图表** | 手动 · 滚动可见 · 立即 | 立即 |
 | **图表布局** | 紧凑（ELK） · 标准（dagre） | 紧凑 |
 
-Mermaid 运行时随包内置（12.2.0），由插件自己的 Host 路由提供，**不访问 CDN、离线可用**，图表源码不会发往任何地方。
+Mermaid 运行时随包内置（12.4.1），由插件自己的 Host 路由提供，**不访问 CDN、离线可用**，图表源码不会发往任何地方。
 
 其中 ELK 布局引擎以 EPL-2.0 随包分发（插件自身仍是 MIT），许可证与来源见 [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)。
 

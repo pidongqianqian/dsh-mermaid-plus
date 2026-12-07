@@ -6,6 +6,17 @@ Notable changes, newest first. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Mermaid **12.4.1** (was 12.2.0). The 12.3/12.4 line fixes the ELK paths this
+  plugin uses by default: ELK is now 0.12.2 (elkjs moved to
+  `EPL-2.0 OR GPL-3.0-or-later`, distributed here under EPL-2.0), subgraph edge
+  crossings and arrowhead/label collisions are fixed, and 12.4.1 stops state,
+  flowchart, ER and class diagrams from hanging on self-nested containers. Two
+  DOMPurify security updates are included. The vendored runtime grows from
+  5.45 MB to 5.71 MB; `THIRD-PARTY-NOTICES.md` records the new ELK version and
+  license.
+
 ## [0.6.2] — 2026-11-19
 
 ### Fixed

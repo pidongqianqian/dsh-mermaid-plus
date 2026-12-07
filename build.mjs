@@ -50,9 +50,9 @@ if (/^\s*(?:import|export)\s/m.test(body)) {
 
 // 3. License notices travel with the vendored bytes.
 //
-//    Mermaid itself is MIT. Its layout engine, elkjs, is EPL-2.0 and gets inlined
-//    by this bundle, so the EPL text ships beside it and the notice in
-//    THIRD-PARTY-NOTICES.md says which version and where its source lives.
+//    Mermaid itself is MIT. Its layout engine, elkjs, is EPL-2.0 (or GPL-3.0,
+//    at the recipient's option) and gets inlined by this bundle, so the license
+//    text ships beside it and THIRD-PARTY-NOTICES.md names the version and source.
 copyFileSync(join(mermaidDir, 'LICENSE'), join(vendor, 'mermaid.LICENSE'));
 const elkLicense = join(root, 'node_modules', 'elkjs', 'LICENSE.md');
 if (!existsSync(elkLicense)) {

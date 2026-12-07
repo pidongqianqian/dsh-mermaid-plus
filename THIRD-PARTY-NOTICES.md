@@ -6,14 +6,15 @@ is fetched from a CDN.
 
 ## Mermaid
 
-- Version: 12.2.0
+- Version: 12.4.1
 - License: MIT — see [`vendor/mermaid.LICENSE`](vendor/mermaid.LICENSE)
 - Source: <https://github.com/mermaid-js/mermaid>
 
 ## ELK (elkjs)
 
-- Version: 0.9.3, a dependency of Mermaid that our bundling step inlines
-- License: Eclipse Public License 2.0 — see [`vendor/elkjs.LICENSE`](vendor/elkjs.LICENSE)
+- Version: 0.12.2, a dependency of Mermaid that our bundling step inlines
+- License: `EPL-2.0 OR GPL-3.0-or-later` — this package distributes it under
+  EPL-2.0 and ships the EPL text as [`vendor/elkjs.LICENSE`](vendor/elkjs.LICENSE)
 - Source: <https://github.com/kieler/elkjs>
 - Modifications: **none**. The code is bundled unmodified; the plugin only selects
   it through Mermaid's `initialize({ layout: 'elk' })` and falls back to Mermaid's

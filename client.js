@@ -10,7 +10,7 @@ window.__ModuleLoader__.load({
 		 */
 		const RUNTIME_PATH = `/x-${PKG.replace(/^@/, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
 		/** Bundled Mermaid release; part of the URL so a page reload refetches a new build. */
-		const RUNTIME_VERSION = '12.2.0';
+		const RUNTIME_VERSION = '12.4.1';
 		/**
 		 * Layout engines offered by the runtime, best-reading first. ELK is the
 		 * default: it keeps wide diagrams narrow, at a cost of a few milliseconds per

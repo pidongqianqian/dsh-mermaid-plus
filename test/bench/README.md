@@ -18,9 +18,9 @@ horizontal panning", which is the complaint ELK addresses.
 node test/bench/build-runtimes.mjs
 ```
 
-This copies the shipped Mermaid 11 runtime to `.runtimes/mermaid11.esm.min.mjs`,
-installs `mermaid@12.2.0` under `.runtimes/` and bundles it exactly as
-`build.mjs` does. `.runtimes/` is ignored by git; nothing here is published.
+This installs Mermaid 11.17.0 as the baseline and the `mermaid` version pinned in
+`package.json` as the shipped runtime, each into its own directory under
+`.runtimes/`, and bundles both the way `build.mjs` does. `.runtimes/` is ignored by git; nothing here is published.
 
 ## Run
 
