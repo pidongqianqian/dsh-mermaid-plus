@@ -6,6 +6,8 @@ Notable changes, newest first. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-07
+
 ### Changed
 
 - Mermaid **12.4.1** (was 12.2.0). The 12.3/12.4 line fixes the ELK paths this
